@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>HearFirst: Hear from customers before you build</title>
+<meta name="description" content="HearFirst connects founders and builders with potential customers, so you can get feedback early, before spending too much time building.">
+<link rel="canonical" href="https://gethearfirst.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HearFirst">
+<meta property="og:title" content="HearFirst: Hear from customers before you build">
+<meta property="og:description" content="HearFirst connects founders and builders with potential customers, so you can get feedback early, before spending too much time building.">
+<meta property="og:url" content="https://gethearfirst.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill='%232B6A4E' d='M6 3h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H13l-6 5v-5H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z'/%3E%3Cpath stroke='%23F5D35A' stroke-width='3' stroke-linecap='round' d='M8 9.5h12M8 14.5h7'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Landing page for HearFirst, an early-stage pilot run by hand. HearFirst connects founders and builders with potential customers, so you can get feedback early, before spending too much time building. Founders read how it works, see trial pricing that may change, and open a request form; interviewees can sign up to be paid for their time. Green notebook-style design with highlighted interview notes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: interview-notebook landing page. Left-aligned copy beside a page of call notes; highlighter marks the key lines, like notes after a real customer call. */
+:root {
+  --paper: #F3F5EF;
+  --surface: #FFFFFF;
+  --ink: #18221E;
+  --muted: #55625B;
+  --line: #D6DBD1;
+  --accent: #2B6A4E;
+  --accent-ink: #FFFFFF;
+  --mark: #F5D35A;
+  --mark-ink: #18221E;
+  --band: #1E3A2F;
+  --band-ink: #EDF3EE;
+  --band-muted: #B5C7BC;
+  --rec: #D2452F;
+
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(1.9rem, 3.2vw, 2.5rem);
+  --step-4: clamp(2.4rem, 5.6vw, 4.1rem);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111714;
+    --surface: #18201C;
+    --ink: #E6ECE6;
+    --muted: #A2AEA7;
+    --line: #2B3530;
+    --accent: #7CC6A1;
+    --accent-ink: #0D1A13;
+    --mark: #806B1C;
+    --mark-ink: #FFF7DA;
+    --band: #0C251B;
+    --band-ink: #E6ECE6;
+    --band-muted: #9DB3A6;
+    --rec: #F0735E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111714;
+  --surface: #18201C;
+  --ink: #E6ECE6;
+  --muted: #A2AEA7;
+  --line: #2B3530;
+  --accent: #7CC6A1;
+  --accent-ink: #0D1A13;
+  --mark: #806B1C;
+  --mark-ink: #FFF7DA;
+  --band: #0C251B;
+  --band-ink: #E6ECE6;
+  --band-muted: #9DB3A6;
+  --rec: #F0735E;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: clamp(56px, 8vw, 96px); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Highlighter */
+.hl {
+  color: var(--mark-ink);
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 62%;
+  padding-inline: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hl.sweep { animation: sweep 0.7s cubic-bezier(.3,.7,.3,1) both; }
+  .hl.d1 { animation-delay: 0.35s; }
+  .hl.d2 { animation-delay: 0.85s; }
+  .hl.d3 { animation-delay: 1.35s; }
+  @keyframes sweep { from { background-size: 0% 62%; } to { background-size: 100% 62%; } }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--body); font-weight: 700; font-size: var(--step-0);
+  padding: 14px 22px; border-radius: 999px; border: 2px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); text-decoration: none; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -8px var(--accent); }
+.btn.ghost { background: transparent; color: var(--accent); }
+
+/* Top bar */
+.top { padding-block: 20px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.logo svg { width: 28px; height: 28px; flex: none; }
+.logo .bubble { fill: var(--accent); }
+.logo .lines { stroke: var(--mark); stroke-width: 3; stroke-linecap: round; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: var(--step--1); }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: clamp(28px, 5vw, 64px) clamp(56px, 8vw, 96px); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.hero-copy { display: grid; gap: 22px; min-width: 0; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 34em; }
+.price-line {
+  font-family: var(--mono); font-size: var(--step--1);
+  display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--ink);
+}
+.price-line span::before { content: "✓ "; color: var(--accent); font-weight: 600; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Notes card */
+.notes {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 50px -30px rgba(20, 40, 30, 0.45);
+  padding: 22px 22px 18px;
+  transform: rotate(0.8deg);
+  min-width: 0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--line) 31px 32px);
+  background-position: 0 70px;
+}
+.notes-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; background: var(--surface); }
+.notes-head .who { font-family: var(--display); font-weight: 700; font-size: var(--step-1); }
+.rec { font-family: var(--mono); font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.rec::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--rec); }
+@media (prefers-reduced-motion: no-preference) { .rec::before { animation: blink 1.6s ease-in-out infinite; } @keyframes blink { 50% { opacity: .25; } } }
+.note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.note-list li { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; line-height: 32px; }
+.note-list time { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.note-list .q { font-size: 1rem; line-height: 1.55; padding-block: 4px; }
+.note-list .todo { color: var(--accent); font-weight: 700; }
+.timer { margin-top: 16px; display: grid; gap: 6px; background: var(--surface); padding-top: 8px; }
+.timer-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.timer-bar i { display: block; height: 100%; width: 83%; background: var(--accent); border-radius: 3px; }
+.timer-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.notes-caption { margin-top: 12px; font-size: 0.8rem; color: var(--muted); font-style: italic; transform: rotate(0.8deg); text-align: right; }
+
+/* Problem */
+.problem .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 72px); }
+.problem h2 { font-size: var(--step-3); }
+.problem-body { display: grid; gap: 18px; max-width: 36em; min-width: 0; }
+.problem-body p { color: var(--muted); }
+.problem-body .punch { font-family: var(--display); font-size: var(--step-2); font-weight: 700; color: var(--ink); }
+.excuses { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.excuses li { display: flex; gap: 12px; align-items: baseline; }
+.excuses li::before { content: "✕"; font-family: var(--mono); color: var(--rec); font-weight: 600; }
+
+/* Steps */
+.steps { border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: 10px; margin-bottom: 40px; max-width: 40em; }
+.section-head h2 { font-size: var(--step-3); }
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
+.step { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 3px solid var(--ink); min-width: 0; }
+.step .n { font-family: var(--mono); font-size: var(--step--1); color: var(--accent); font-weight: 600; }
+.step h3 { font-size: var(--step-1); }
+.step p { color: var(--muted); font-size: 0.98rem; }
+.step em { font-style: normal; font-family: var(--mono); font-size: 0.86rem; color: var(--ink); }
+
+/* Pricing */
+.pricing { background: var(--surface); border-block: 1px solid var(--line); }
+.pricing .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.price-big { font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 10vw, 6.5rem); line-height: 1; letter-spacing: -0.03em; }
+.price-big small { font-size: 0.28em; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.price-col { display: grid; gap: 20px; min-width: 0; }
+.includes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.includes li { display: flex; gap: 12px; }
+.includes li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+.fineprint { color: var(--muted); font-size: var(--step--1); }
+
+.receipt {
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: 22px;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  display: grid; gap: 14px;
+  background: var(--paper);
+  min-width: 0;
+}
+.receipt h3 { font-family: var(--mono); font-size: 0.8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.stepper-ctrl { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.stepper-ctrl button {
+  width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink);
+  font: 600 1.2rem var(--mono); cursor: pointer; border-radius: 999px;
+}
+.stepper-ctrl button:hover { background: var(--line); }
+.stepper-ctrl output { min-width: 2.5ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.r-row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.r-row.sub { color: var(--muted); }
+.r-total { border-top: 1px dashed var(--muted); padding-top: 12px; font-weight: 600; font-size: 1.05rem; }
+.split { display: grid; gap: 8px; }
+.split-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+.split-bar .a { flex: 10; background: var(--accent); }
+.split-bar .b { flex: 5; background: var(--muted); opacity: .5; }
+.split-legend { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
+.receipt .tip { font-family: var(--body); font-size: var(--step--1); color: var(--muted); }
+
+/* Why 15 */
+.why .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+.clock { width: clamp(150px, 22vw, 220px); aspect-ratio: 1; max-width: 100%; }
+.clock .face { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.clock .slice { fill: var(--accent); }
+.clock .tick { stroke: var(--muted); stroke-width: 2; }
+.clock text { fill: var(--muted); font-family: var(--mono); font-size: 9px; }
+.why-copy { display: grid; gap: 16px; max-width: 36em; min-width: 0; }
+.why-copy h2 { font-size: var(--step-3); }
+.why-copy p { color: var(--muted); }
+
+/* Request form */
+.request { border-top: 1px solid var(--line); }
+.request .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.request-copy { display: grid; gap: 14px; min-width: 0; }
+.request-copy h2 { font-size: var(--step-3); }
+.request-copy p { color: var(--muted); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: clamp(18px, 3vw, 28px); display: grid; gap: 16px; min-width: 0; align-content: start;
+}
+.card h3 { font-size: var(--step-1); }
+.asks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.asks li { display: grid; grid-template-columns: 2.4em 1fr; gap: 8px; align-items: baseline; }
+.asks li span { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.card .btn { justify-self: start; }
+.card .fineprint { margin-top: -4px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { font-weight: 700; font-size: 0.95rem; }
+.hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+input, textarea, select {
+  font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: 11px 12px; width: 100%;
+}
+textarea { min-height: 92px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.form-status {
+  font-size: 0.95rem; padding: 12px 14px; border-radius: 8px;
+  background: var(--paper); border: 1px solid var(--accent); color: var(--ink);
+}
+
+/* FAQ */
+.faq .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); }
+.faq h2 { font-size: var(--step-3); }
+.faq-list { display: grid; min-width: 0; }
+details { border-bottom: 1px solid var(--line); padding-block: 16px; }
+details:first-child { border-top: 1px solid var(--line); }
+summary {
+  cursor: pointer; font-family: var(--display); font-weight: 700; font-size: var(--step-1);
+  list-style: none; display: flex; justify-content: space-between; gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+details[open] summary::after { content: "–"; }
+details p { margin-top: 10px; color: var(--muted); max-width: 38em; }
+
+/* Interviewee band */
+.band { background: var(--band); color: var(--band-ink); }
+.band .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.band .eyebrow { color: var(--band-muted); }
+.band-copy { display: grid; gap: 16px; min-width: 0; }
+.band h2 { font-size: var(--step-3); }
+.band-copy p { color: var(--band-muted); }
+.band .pay { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 7vw, 4.5rem); line-height: 1; color: var(--band-ink); }
+.band .pay small { font-size: 0.32em; font-weight: 500; color: var(--band-muted); }
+.band .card { background: var(--surface); color: var(--ink); border-color: transparent; }
+
+/* Closing */
+/* About */
+.about { border-top: 1px solid var(--line); }
+.about .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.about h2 { font-size: var(--step-3); }
+.about-id { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.about-photo { width: clamp(140px, 22vw, 200px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); box-shadow: 0 18px 40px -24px rgba(20, 40, 30, 0.55); }
+.about-body { display: grid; gap: 16px; max-width: 38em; min-width: 0; }
+.about-body p { color: var(--muted); }
+.about-body .punch { font-family: var(--display); font-size: var(--step-1); font-weight: 700; color: var(--ink); }
+@media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; } }
+
+.closing { text-align: left; }
+.closing .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.closing h2 { font-size: var(--step-4); font-weight: 800; }
+footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: var(--step--1); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.contact { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.contact a { color: var(--ink); font-weight: 700; user-select: all; overflow-wrap: anywhere; }
+.copy {
+  font: 600 0.78rem var(--mono); color: var(--accent); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); }
+.copy-status { font-size: 0.8rem; color: var(--accent); }
+
+@media (max-width: 860px) {
+  .hero .wrap, .problem .wrap, .pricing .wrap, .request .wrap, .faq .wrap, .band .wrap { grid-template-columns: 1fr; }
+  .step-grid { grid-template-columns: 1fr 1fr; }
+  .notes, .notes-caption { transform: none; }
+}
+@media (max-width: 560px) {
+  .step-grid { grid-template-columns: 1fr; }
+  .why .wrap { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="HearFirst home"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="bubble" d="M6 3h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H13l-6 5v-5H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"></path><path class="lines" d="M8 9.5h12M8 14.5h7"></path></svg>HearFirst</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">Who runs this</a>
+      <a href="#faq">FAQ</a>
+      <a href="#interviewees">Get paid to talk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Early pilot: customer interviews for founders</p>
+        <h1>Building something? Talk to the people you're <span class="hl sweep d1">building it for.</span></h1>
+        <p class="lede">Stop guessing what people need. Book short, live interviews with everyday people, learn about their problems, and get feedback before you spend weeks building the wrong thing.</p>
+        <div class="price-line" aria-label="Pricing summary">
+          <span>Pilot price: $15 per 15-minute interview</span>
+          <span>Pay as you go</span>
+          <span>No subscriptions</span>
+        </div>
+        <p class="fineprint">The price and call length are a trial and may change.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://tally.so/r/Kpz7AD" target="_blank" rel="noopener">Request interviews <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <figure style="margin:0; min-width:0;">
+        <div class="notes" aria-label="Example interview notes">
+          <div class="notes-head">
+            <span class="who">Call with Dana, 34</span>
+            <span class="rec">REC 12:30 / 15:00</span>
+          </div>
+          <ul class="note-list">
+            <li><time>00:40</time><span class="q">"I plan meals every Sunday. By Wednesday I've given up."</span></li>
+            <li><time>03:15</time><span class="q">"I tried two apps. <span class="hl sweep d2">Both wanted me to log every ingredient.</span>"</span></li>
+            <li><time>07:50</time><span class="q">"I just want something that tells me <span class="hl sweep d3">what to cook tonight.</span>"</span></li>
+            <li><time>12:30</time><span class="q todo">→ Show her the landing page next</span></li>
+          </ul>
+          <div class="timer" aria-hidden="true">
+            <div class="timer-bar"><i></i></div>
+            <div class="timer-labels"><span>0:00</span><span>15:00</span></div>
+          </div>
+        </div>
+        <figcaption class="notes-caption">Example notes from a meal-prep app interview. Not a real call.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>Finding people to talk to is the hardest part of customer discovery.</h2>
+      </div>
+      <div class="problem-body">
+        <p>You know you should talk to users. Then you try:</p>
+        <ul class="excuses">
+          <li>Cold DMs that nobody answers.</li>
+          <li>Friends who tell you what you want to hear.</li>
+          <li>Research platforms priced for company UX teams, not someone building on weekends.</li>
+        </ul>
+        <p>So you skip the interviews and start building anyway.</p>
+        <p class="punch">I find the people. You have the conversations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From "who should I talk to?" to a booked call.</h2>
+      </div>
+      <div class="step-grid">
+        <div class="step">
+          <span class="n">Step 1</span>
+          <h3>Tell me who you want to talk to</h3>
+          <p>Describe your target user in a sentence or two, like <em>"parents of toddlers"</em> or <em>"people who meal prep."</em></p>
+        </div>
+        <div class="step">
+          <span class="n">Step 2</span>
+          <h3>I match and schedule</h3>
+          <p>I find everyday people who fit and book a time that works for both of you.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 3</span>
+          <h3>Have the conversation</h3>
+          <p>Pilot calls last 15 minutes. Ask about their problems, show them your idea, or watch them react to your landing page.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 4</span>
+          <h3>Pay for calls that happen</h3>
+          <p>During the pilot, it's $15 per completed interview. If someone doesn't show up, you don't pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="price-col">
+        <p class="eyebrow">Pilot pricing</p>
+        <div class="price-big">$15 <small>per interview</small></div>
+        <ul class="includes">
+          <li>15-minute live video call</li>
+          <li>Matched to the audience you describe</li>
+          <li>Scheduling handled for you</li>
+          <li>Pay only for interviews that happen</li>
+        </ul>
+        <p class="fineprint">This is trial pricing. The price and call length may change as I learn what works. No subscriptions, no minimums, no contracts. Book one interview or ten.</p>
+      </div>
+
+      <div class="receipt" aria-labelledby="estimate-title">
+        <h3 id="estimate-title">Estimate your first round at pilot pricing</h3>
+        <div class="stepper">
+          <span>Interviews</span>
+          <div class="stepper-ctrl">
+            <button type="button" id="dec" aria-label="Fewer interviews">−</button>
+            <output id="count" aria-live="polite">5</output>
+            <button type="button" id="inc" aria-label="More interviews">+</button>
+          </div>
+        </div>
+        <div class="r-row sub"><span id="r-calc">5 × $15.00</span><span id="r-sub">$75.00</span></div>
+        <div class="r-row sub"><span>Talk time</span><span id="r-time">75 min</span></div>
+        <div class="r-row r-total"><span>Total</span><span id="r-total">$75.00</span></div>
+        <div class="split">
+          <span>Where each $15 goes</span>
+          <div class="split-bar" aria-hidden="true"><span class="a"></span><span class="b"></span></div>
+          <div class="split-legend"><span>$10 to your interviewee</span><span>$5 to matching and scheduling</span></div>
+        </div>
+        <p class="tip">Most founders start with 3 to 5 conversations. That's usually enough to hear the same problem more than once.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <svg class="clock" viewBox="0 0 120 120" role="img" aria-label="Clock face with the first 15 minutes shaded">
+        <circle class="face" cx="60" cy="60" r="54"></circle>
+        <path class="slice" d="M60 60 L60 10 A50 50 0 0 1 110 60 Z"></path>
+        <line class="tick" x1="60" y1="6" x2="60" y2="14"></line>
+        <line class="tick" x1="114" y1="60" x2="106" y2="60"></line>
+        <line class="tick" x1="60" y1="114" x2="60" y2="106"></line>
+        <line class="tick" x1="6" y1="60" x2="14" y2="60"></line>
+        <text x="80" y="44">15</text>
+      </svg>
+      <div class="why-copy">
+        <p class="eyebrow">Why the pilot uses 15 minutes</p>
+        <h2>Long enough to learn one thing. Short enough that people say yes.</h2>
+        <p>Come in with one or two questions, not a full script. A stranger will give you a quarter of an hour far more easily than an hour. If you want to go deeper, book another interview.</p>
+        <p>I'm still testing this length, so it may change.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="request" id="request">
+    <div class="wrap">
+      <div class="request-copy">
+        <p class="eyebrow">For founders</p>
+        <h2>Request your first interviews.</h2>
+        <p>Tell me what you're building and who you want to talk to. I'll reply by email with matches and times. If I can't find a good fit, I'll say so, and you won't be charged.</p>
+      </div>
+      <div class="card">
+        <h3>The request form asks for:</h3>
+        <ul class="asks">
+          <li><span>01</span>Your name and email</li>
+          <li><span>02</span>What you're building, in one line</li>
+          <li><span>03</span>Who you want to talk to</li>
+          <li><span>04</span>How many interviews: 1, 3, 5 or 10</li>
+        </ul>
+        <a class="btn" href="https://tally.so/r/Kpz7AD" target="_blank" rel="noopener">Open the request form <span aria-hidden="true">↗</span></a>
+        <p class="fineprint">Takes about 2 minutes. Opens in a new tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-id">
+        <img class="about-photo" src="phillip.jpg" width="200" height="200" alt="Phillip Lagoc, smiling, in a brown jacket">
+        <p class="eyebrow">Who runs this</p>
+        <h2>Hi, I'm Phillip Lagoc.</h2>
+      </div>
+      <div class="about-body">
+        <p>I'm a product analyst by day, and I build side projects on nights and weekends: apps, a mobile game, and <a href="https://philliplagoc.substack.com/" target="_blank" rel="noopener">a Substack</a> where I write about building things, including what doesn't work.</p>
+        <p>While building my own app, I hit the problem this page is about. I knew I should talk to potential users first, but finding people willing to talk was the hardest part.</p>
+        <p class="punch">This is a small pilot, and I run every part of it by hand.</p>
+        <p>I read each request, find and check each interviewee myself, and schedule each call. When you email, you reach me, not a support queue.</p>
+        <p><a href="https://philliplagoc.substack.com/" target="_blank" rel="noopener">Read my Substack ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions founders ask.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Who will I be talking to?</summary>
+          <p>Everyday people, not professional testers. I'm starting with a small, hand-picked group, and I'll tell you up front if I can't find a good match for your audience.</p>
+        </details>
+        <details>
+          <summary>What if my audience is really specific?</summary>
+          <p>Tell me anyway. If I can't find someone who fits, I'll say so, and you won't be charged.</p>
+        </details>
+        <details>
+          <summary>Can I record the call?</summary>
+          <p>Yes, if the interviewee agrees. I ask for their consent before every call.</p>
+        </details>
+        <details>
+          <summary>Do interviewees get paid?</summary>
+          <p>Yes. During the pilot, $10 of every $15 interview goes straight to the person you talk to.</p>
+        </details>
+        <details>
+          <summary>Will the price or call length change?</summary>
+          <p>They might. $15 for 15 minutes is what I'm trying during the pilot. I'll confirm the price and length with you before any call is booked.</p>
+        </details>
+        <details>
+          <summary>What if the interview isn't useful?</summary>
+          <p>Tell me. This is early, and your feedback shapes how I match people.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="interviewees">
+    <div class="wrap">
+      <div class="band-copy">
+        <p class="eyebrow">For interviewees</p>
+        <h2>Get paid to share your opinion.</h2>
+        <div class="pay">$10 <small>for 15 minutes</small></div>
+        <p>This is the pilot rate, and it may change.</p>
+        <p>Talk with a founder about your everyday life and the problems you run into. No experience needed. Just be honest.</p>
+      </div>
+      <div class="card">
+        <h3>The sign-up form asks for:</h3>
+        <ul class="asks">
+          <li><span>01</span>Your name and email</li>
+          <li><span>02</span>A bit about you: job, hobbies, life stage</li>
+          <li><span>03</span>Whether your calls can be recorded (yes or no)</li>
+        </ul>
+        <a class="btn" href="https://tally.so/r/OQapKM" target="_blank" rel="noopener">Join as an interviewee <span aria-hidden="true">↗</span></a>
+        <p class="fineprint">Takes about a minute. Opens in a new tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Stop guessing.<br>Start <span class="hl">talking.</span></h2>
+      <a class="btn" href="https://tally.so/r/Kpz7AD" target="_blank" rel="noopener">Request your first interview <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 HearFirst · A pilot run by Phillip Lagoc · <a href="https://philliplagoc.substack.com/" target="_blank" rel="noopener">Substack</a></span>
+    <span class="contact">Questions? Email <a href="mailto:hello@gethearfirst.com" id="contact-email">hello@gethearfirst.com</a> <button type="button" class="copy" id="copy-email">Copy</button><span id="copy-status" class="copy-status" role="status"></span></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PRICE = 15, MIN = 1, MAX = 20;
+  var n = 5;
+  var countEl = document.getElementById('count');
+  function money(v) { return '$' + v.toFixed(2); }
+  function render() {
+    countEl.textContent = n;
+    document.getElementById('r-calc').textContent = n + ' × ' + money(PRICE);
+    document.getElementById('r-sub').textContent = money(n * PRICE);
+    document.getElementById('r-time').textContent = (n * 15) + ' min';
+    document.getElementById('r-total').textContent = money(n * PRICE);
+  }
+  document.getElementById('dec').addEventListener('click', function () { if (n > MIN) { n--; render(); } });
+  document.getElementById('inc').addEventListener('click', function () { if (n < MAX) { n++; render(); } });
+  render();
+
+  var emailEl = document.getElementById('contact-email');
+  var copyStatus = document.getElementById('copy-status');
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(emailEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  document.getElementById('copy-email').addEventListener('click', function () {
+    var text = emailEl.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatus.textContent = 'Copied';
+      }, function () {
+        selectEmail();
+        copyStatus.textContent = 'Selected. Press Ctrl+C to copy.';
+      });
+    } else {
+      selectEmail();
+      copyStatus.textContent = 'Selected. Press Ctrl+C to copy.';
+    }
+  });
+})();
+</script>
+
+</body></html>
